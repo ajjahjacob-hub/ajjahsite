@@ -16,7 +16,7 @@ from reportlab.pdfgen import canvas
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "output" / "pdf" / "Anna-Maria-Kotua-Otago-Polytechnic-BAS-Portfolio.pdf"
+OUTPUT = ROOT / "assets/documents/academic/anna-maria-kotua-otago-polytechnic-bas-portfolio.pdf"
 CACHE = ROOT / "tmp" / "pdfs" / "bas-portfolio-assets"
 
 PAGE_W, PAGE_H = landscape(A4)
@@ -206,7 +206,7 @@ def draw_cover(pdf: canvas.Canvas) -> None:
     image_x, image_y, image_w, image_h = 365, 78, 432, 406
     pdf.setFillColor(WHITE)
     pdf.roundRect(image_x - 9, image_y - 9, image_w + 18, image_h + 18, 10, fill=1, stroke=0)
-    draw_image(pdf, "images/Co Housing 2.png", image_x, image_y, image_w, image_h, background=PALE)
+    draw_image(pdf, "assets/images/academic/co-housing-2.png", image_x, image_y, image_w, image_h, background=PALE)
 
     pdf.setFillColor(GOLD)
     pdf.setFont(FONT_BOLD, 9)
@@ -311,9 +311,9 @@ def draw_context_page(pdf: canvas.Canvas, page_number: int) -> None:
     image_y, image_h, gap = 59, 190, 10
     image_w = (PAGE_W - 2 * MARGIN - 2 * gap) / 3
     gallery_images = [
-        ("images/ART GALLERY stairs 1.jpg", "Curated arrival sequence"),
-        ("images/ART GALLERY room 3.jpg", "Connected gallery rooms"),
-        ("images/KAKA POINT EXHB OCT 2021.jpg", "Shared exhibition, 2021"),
+        ("assets/images/shared/art-gallery-stairs-1.jpg", "Curated arrival sequence"),
+        ("assets/images/shared/art-gallery-room-3.jpg", "Connected gallery rooms"),
+        ("assets/images/shared/kaka-point-exhb-oct-2021.jpg", "Shared exhibition, 2021"),
     ]
     for index, (path, caption) in enumerate(gallery_images):
         draw_labeled_image(pdf, path, caption, MARGIN + index * (image_w + gap), image_y, image_w, image_h)
@@ -449,7 +449,7 @@ def build_pdf() -> Path:
             role="Anna Maria prepared all floor and site plans, elevations, 3D work, drawings and images, then assembled the final sheets and slides. Teammates contributed the cultural, social, environmental and external-cladding writing; the group presented the proposal collaboratively.",
             evidence="Confirmed team result: 99%. Supporting academic documentation is available.",
             criteria=["composition", "concepts", "digital 3D"],
-            images=["images/Co Housing 2.png", "images/COHOUSINGVID1.png", "images/COHOUSINGVID2.png"],
+            images=["assets/images/academic/co-housing-2.png", "assets/images/academic/cohousingvid1.png", "assets/images/academic/cohousingvid2.png"],
             captions=["Co-housing overview prepared by Anna Maria", "Lead-house presentation view by Anna Maria", "Coordinated site visualisation by Anna Maria"],
         ),
         dict(
@@ -460,7 +460,7 @@ def build_pdf() -> Path:
             description="A perspective drawing used to test roof form, frontage, entry sequence, planting and the relationship between house and street before technical resolution.",
             role="Individual freehand concept development by Anna Maria, forming the first stage of the resolved residential design project.",
             criteria=["drawing skills", "composition", "concepts"],
-            images=["RESIDENTIAL DESIGN page 0 sketch.jpeg"],
+            images=["assets/images/academic/residential-design-page-0-sketch.jpeg"],
             captions=["Freehand perspective and early design development"],
         ),
         dict(
@@ -472,7 +472,7 @@ def build_pdf() -> Path:
             role="Individual design, technical drawing package, presentation and physical model-making by Anna Maria.",
             evidence="ADNZ Otago-Southland Branch Award - Best Presented Resolved Residential Design, 2025.",
             criteria=["concepts", "model-making", "technical drawing"],
-            images=["images/3D Model Residential 1.jpg", "images/Award Yr 1.png"],
+            images=["assets/images/academic/3-d-model-residential-1.jpg", "assets/images/shared/award-yr-1.png"],
             captions=["Hand-built residential model", "Award documentation"],
             layout="main-detail",
         ),
@@ -484,7 +484,7 @@ def build_pdf() -> Path:
             description="A drawing sequence investigating proportion, construction lines and three-dimensional communication through orthographic, isometric, oblique, planometric and perspective methods.",
             role="Individual manual drawing study by Anna Maria. The selected pages show the transition from measured form into one-point and two-point perspective.",
             criteria=["drawing skills", "perspective", "spatial thinking"],
-            images=["images/BLOCK SKETCH page 7.jpeg", "images/BLOCK SKETCH page 4.jpeg"],
+            images=["assets/images/academic/block-sketch-page-7.jpeg", "assets/images/academic/block-sketch-page-4.jpeg"],
             captions=["One-point and two-point perspective", "Shaded isometric and oblique studies"],
         ),
         dict(
@@ -495,7 +495,7 @@ def build_pdf() -> Path:
             description="A compact timber cabin demonstrating small-space planning, structural construction, exterior-envelope decisions and coordinated material choices.",
             role="Anna Maria initiated and participated in the hands-on construction of the transportable cabin, working collaboratively through the build and interior completion.",
             criteria=["concepts", "construction", "3D outcome"],
-            images=["images/CabinExterior1.png", "images/2.jpg", "images/7.jpg"],
+            images=["assets/images/shared/cabin-exterior1.png", "assets/images/architecture/2.jpg", "assets/images/architecture/7.jpg"],
             captions=["Completed transportable cabin", "Compact interior", "Finished bedroom and living space"],
         ),
         dict(
@@ -506,7 +506,7 @@ def build_pdf() -> Path:
             description="A steel shell transformed through opening formation, insulation, interior lining, services and finishing into three independent usable rooms.",
             role="Anna Maria contributed hands-on and documented the conversion across its stages, from the original steel shell through lining and completion.",
             criteria=["concepts", "material reuse", "construction"],
-            images=["images/SHIPPING CONTAINER CONVERSION 3 container outside.jpg", "images/SHIPPING CONTAINER CONVERSION 44.jpg", "images/SHIPPING CONTAINER CONVERSION 58.jpg"],
+            images=["assets/images/architecture/shipping-container-conversion-3-container-outside.jpg", "assets/images/architecture/shipping-container-conversion-44.jpg", "assets/images/shared/shipping-container-conversion-58.jpg"],
             captions=["Original steel container", "Openings and exterior fit-out", "Completed three-room conversion"],
         ),
         dict(
@@ -518,7 +518,7 @@ def build_pdf() -> Path:
             role="Anna Maria stripped the room to its framing, designed the layout around view and workflow, coordinated the alteration and completed the project in her own home.",
             evidence="Consent documentation is available on request.",
             criteria=["drawing skills", "adaptive reuse", "built outcome"],
-            images=["images/kitchen-renovation-before-original-room.jpg", "images/KITCHEN RENOVATION PLANS 8.jpg", "images/KITCHEN RENOVATION 15.jpg"],
+            images=["assets/images/architecture/kitchen-renovation-before-original-room.jpg", "assets/images/architecture/kitchen-renovation-plans-8.jpg", "assets/images/shared/kitchen-renovation-15.jpg"],
             captions=["Original room and adjoining circulation", "Hand-drawn layout study", "Completed custom kitchen"],
         ),
         dict(
@@ -530,7 +530,7 @@ def build_pdf() -> Path:
             role="Anna Maria developed the design and consent documentation, communicated the proposal through drawings and 3D views, and documented the completed transformation.",
             evidence="Consent documentation and the detailed project record are available on request.",
             criteria=["concepts", "documentation", "built outcome"],
-            images=["images/Jen Alex transform 2.png", "images/JenAlexfloorplan.png", "images/JenAlexcoveredporch2.png"],
+            images=["assets/images/shared/jen-alex-transform-2.png", "assets/images/architecture/jen-alexfloorplan.png", "assets/images/architecture/jen-alexcoveredporch2.png"],
             captions=["Before and completed transformation", "Spatial layout from project documentation", "Completed covered living area"],
         ),
         dict(
@@ -541,7 +541,7 @@ def build_pdf() -> Path:
             description="A forest figure composition using light, central perspective and a modelled foreground of hand-shaped flowers to move from painted depth into physical relief.",
             role="Original mixed-media artwork by Anna Maria. The paired detail demonstrates the depth and construction of the raised floral surface.",
             criteria=["composition", "concepts", "sculptural texture"],
-            images=["images/ART 2026 country girl texture.jpg", "images/ART 2026 country girl texture close up.jpg"],
+            images=["assets/images/shared/art-2026-country-girl-texture.jpg", "assets/images/creative/art-2026-country-girl-texture-close-up.jpg"],
             captions=["Full composition", "Raised floral surface detail"],
             layout="main-detail",
         ),
@@ -553,7 +553,7 @@ def build_pdf() -> Path:
             description="A pathway establishes a strong spatial sequence while the lighthouse, landform, radiating sunset and contrasting water create focus, distance and movement.",
             role="Original painting by Anna Maria, selected for architectural subject matter, compositional hierarchy and the communication of depth.",
             criteria=["composition", "concepts", "spatial depth"],
-            images=["images/ART 2026 kaka point light house 1.jpg"],
+            images=["assets/images/shared/art-2026-kaka-point-light-house-1.jpg"],
             captions=["Kaka Point Lighthouse, 2026"],
         ),
         dict(
@@ -565,7 +565,7 @@ def build_pdf() -> Path:
             role="Original preliminary sketch and final large-format figure study by Anna Maria. The final work retains drawing as its foundation while extending the setting through painted waterfall marks.",
             evidence="Contains non-explicit artistic nudity.",
             criteria=["drawing skills", "figure study", "scale development"],
-            images=["ART naked waterfall.jpg", "ART naked waterfall sketch.jpg"],
+            images=["assets/images/creative/art-naked-waterfall.jpg", "assets/images/creative/art-naked-waterfall-sketch.jpg"],
             captions=["Approximately 1.5-metre pencil-and-acrylic final work", "Preliminary pencil composition"],
             layout="main-detail",
         ),
@@ -577,7 +577,7 @@ def build_pdf() -> Path:
             description="A reflective material study combining grinder-finished metal, glass fragments, acrylic colour, decoupage imagery and resin into a layered surface.",
             role="Material and surface development by Anna Maria. Selected to demonstrate experimentation beyond conventional drawing and painting media.",
             criteria=["range of media", "material testing", "surface design"],
-            images=["images/METAL WORK GRINDING  WITH GLASS DECOUPAGE ACRYLIC steel buterfly.jpg"],
+            images=["assets/images/shared/metal-work-grinding-with-glass-decoupage-acrylic-steel-buterfly.jpg"],
             captions=["Oblique view showing the layered reflective surface"],
         ),
     ]
