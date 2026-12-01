@@ -320,7 +320,7 @@ main section .home-project-collage__panel img{
   }
 }
 
-/* About page: balanced portrait, award and professional status */
+/* About page: profile, awards and professional status */
 #intro .about-profile{
   display:grid;
   gap:1.5rem;
@@ -328,7 +328,7 @@ main section .home-project-collage__panel img{
 }
 
 #intro .about-portrait,
-#intro .about-award{
+#intro .about-achievements{
   width:100%;
   margin:0;
   min-width:0;
@@ -336,23 +336,84 @@ main section .home-project-collage__panel img{
 }
 
 #intro .about-portrait{ max-width:360px; }
-#intro .about-award{ max-width:640px; }
+#intro .about-achievements{ max-width:760px; }
 
 #intro .about-profile img{
   width:100%;
   margin:0;
 }
 
-#intro .about-portrait p,
-#intro .about-award figcaption{
+#intro .about-portrait p{
   margin:.85rem 0 0;
   color:var(--muted);
   line-height:1.6;
 }
 
-#intro .about-award img{
+#intro .about-achievements > h3{
+  margin:0;
+}
+
+.about-achievements__intro{
+  margin:.65rem 0 1.25rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+#intro .about-award{
+  margin:0 0 1.25rem;
+  padding:1rem;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--surface);
+  box-shadow:var(--shadow-sm);
+}
+
+#intro .about-award h4{
+  margin:0;
+  color:var(--text);
+  font-size:1.12rem;
+  line-height:1.35;
+}
+
+#intro .about-award > p{
+  margin:.55rem 0 1rem;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+.about-award__media{
+  display:grid;
+  grid-template-columns:minmax(0, 1fr);
+  gap:.85rem;
+}
+
+.about-award__media figure{
+  min-width:0;
+  margin:0;
+}
+
+#intro .about-award__media img,
+#intro .about-award--previous img{
   background:#fff;
   object-fit:contain;
+}
+
+#intro .about-award__media .about-award__photo{
+  aspect-ratio:4 / 3;
+  object-fit:cover;
+  object-position:center 32%;
+}
+
+#intro .about-award__media figcaption,
+#intro .about-award--previous figcaption{
+  margin:.55rem 0 0;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.45;
+}
+
+#intro .about-award--previous{
+  margin-bottom:0;
 }
 
 .professional-note{
@@ -378,7 +439,21 @@ main section .home-project-collage__panel img{
   }
 
   #intro .about-portrait{ justify-self:start; }
-  #intro .about-award{ justify-self:end; }
+  #intro .about-achievements{ justify-self:end; }
+}
+
+@media (min-width:680px){
+  .about-award__media--pair{
+    grid-template-columns:minmax(0, 1.25fr) minmax(0, .75fr);
+  }
+
+  .about-award__media--leadership{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+
+  .about-award__media--leadership .about-award__certificate{
+    grid-column:1 / -1;
+  }
 }
 
 /* =========================================================
