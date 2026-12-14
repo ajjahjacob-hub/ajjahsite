@@ -426,6 +426,16 @@ main section .home-project-collage__panel img{
   object-position:center 28%;
 }
 
+#intro .about-award__documents{
+  display:grid;
+  gap:1rem;
+  min-width:0;
+}
+
+#intro .about-award__documents figure{
+  margin:0;
+}
+
 .professional-note{
   margin-top:1.5rem;
   padding:1rem 1.1rem;
